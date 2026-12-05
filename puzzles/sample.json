@@ -1,0 +1,295 @@
+{
+ "id": "sample",
+ "matchup": "Dimir Midrange vs Boros Momo",
+ "decks": {
+  "us": "Dimir Midrange",
+  "them": "Boros Momo"
+ },
+ "turn": 8,
+ "phase": "MAIN1",
+ "hero": "A",
+ "board": {
+  "turn": 8,
+  "phase": "MAIN1",
+  "active": "A",
+  "players": {
+   "A": {
+    "life": 20,
+    "hand": [
+     {
+      "name": "Kaito, Bane of Nightmares",
+      "id": 33,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/5/5/55a14f30-4ff9-4472-90a6-c3139f1c18e5.jpg?1784963190",
+      "cost": "{2}{U}{B}",
+      "type": "Legendary Planeswalker \u2014 Kaito",
+      "text": "Ninjutsu {1}{U}{B} ({1}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nDuring your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.\n+1: You get an emblem with \"Ninjas you control get +1/+1.\"\n0: Surveil 2. Then draw a card for each opponent who lost life this turn.\n\u22122: Tap target creature. Put two stun counters on it."
+     },
+     {
+      "name": "Island",
+      "id": 27,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+      "cost": "",
+      "type": "Basic Land \u2014 Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "name": "Watery Grave",
+      "id": 14,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/5/5/5525d6a6-e532-4047-9da4-bfae7927fecc.jpg?1784036860",
+      "cost": "",
+      "type": "Land \u2014 Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "name": "Enduring Curiosity",
+      "id": 48,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/4/0/40ce3076-dde9-416a-98b2-34e291874df1.jpg?1783909365",
+      "cost": "{2}{U}{U}",
+      "type": "Enchantment Creature \u2014 Cat Glimmer",
+      "text": "Flash\nWhenever a creature you control deals combat damage to a player, draw a card.\nWhen Enduring Curiosity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)"
+     },
+     {
+      "name": "Enduring Curiosity",
+      "id": 49,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/4/0/40ce3076-dde9-416a-98b2-34e291874df1.jpg?1783909365",
+      "cost": "{2}{U}{U}",
+      "type": "Enchantment Creature \u2014 Cat Glimmer",
+      "text": "Flash\nWhenever a creature you control deals combat damage to a player, draw a card.\nWhen Enduring Curiosity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)"
+     },
+     {
+      "name": "Spell Snare",
+      "id": 4,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/b/7/b7551b61-656e-4f37-b9da-73174db983b7.jpg?1783904479",
+      "cost": "{U}",
+      "type": "Instant",
+      "text": "Counter target spell with mana value 2."
+     }
+    ],
+    "hand_size": 6,
+    "library": 49,
+    "battlefield": [
+     {
+      "name": "Gloomlake Verge",
+      "id": 19,
+      "token": false,
+      "tapped": false,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/8/3/83f510b7-4cbd-4883-9c26-c8824bc668ac.jpg?1783909428",
+      "cost": "",
+      "type": "Land",
+      "text": "{T}: Add {U}.\n{T}: Add {B}. Activate only if you control an Island or a Swamp."
+     },
+     {
+      "name": "Watery Grave",
+      "id": 13,
+      "token": false,
+      "tapped": false,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/5/5/5525d6a6-e532-4047-9da4-bfae7927fecc.jpg?1784036860",
+      "cost": "",
+      "type": "Land \u2014 Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "name": "Restless Reef",
+      "id": 9,
+      "token": false,
+      "tapped": false,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/8/a/8a8121c9-2480-419c-aa9c-5b8b55f65014.jpg?1783913714",
+      "cost": "",
+      "type": "Land",
+      "text": "This land enters tapped.\n{T}: Add {U} or {B}.\n{2}{U}{B}: Until end of turn, this land becomes a 4/4 blue and black Shark creature with deathtouch. It's still a land.\nWhenever this land attacks, target player mills four cards."
+     },
+     {
+      "name": "Spyglass Siren",
+      "id": 59,
+      "token": false,
+      "tapped": false,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {
+       "+1/+1": 1
+      },
+      "damage": 0,
+      "attached_to": null,
+      "power": 2,
+      "toughness": 2,
+      "img": "https://cards.scryfall.io/normal/front/d/0/d051f427-77a9-4217-bf4b-c77f05fb2498.jpg?1787681517",
+      "cost": "{U}",
+      "type": "Creature \u2014 Siren Pirate",
+      "text": "Flying\nWhen this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")"
+     }
+    ],
+    "graveyard": [
+     {
+      "name": "Requiting Hex",
+      "id": 29,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/f/2/f21b0fb7-91b6-403f-a81a-562665961276.jpg?1783904457",
+      "cost": "{B}",
+      "type": "Instant",
+      "text": "As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)\nDestroy target creature with mana value 2 or less. If this spell's additional cost was paid, you gain 2 life."
+     }
+    ],
+    "exile": [],
+    "command": [],
+    "mana_open": {
+     "W": 0,
+     "U": 5,
+     "B": 4,
+     "R": 0,
+     "G": 0,
+     "C": 0
+    },
+    "lands_played": 0
+   },
+   "B": {
+    "life": 18,
+    "hand_size": 3,
+    "library": 51,
+    "battlefield": [
+     {
+      "name": "Sacred Foundry",
+      "id": 93,
+      "token": false,
+      "tapped": true,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/a/7/a7758cc6-4e18-48a5-8720-5f42b5cd9d31.jpg?1784036842",
+      "cost": "",
+      "type": "Land \u2014 Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "name": "Plains",
+      "id": 129,
+      "token": false,
+      "tapped": true,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/0/9/09ac862f-0a51-44dd-b86f-9412b8218b13.jpg?1791578423",
+      "cost": "",
+      "type": "Basic Land \u2014 Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "name": "Multiversal Passage",
+      "id": 134,
+      "token": false,
+      "tapped": true,
+      "sick": false,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "img": "https://cards.scryfall.io/normal/front/f/5/f5fb426a-5618-4dd4-9c51-0cc847be8c1d.jpg?1783905299",
+      "cost": "",
+      "type": "Land",
+      "text": "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.\nThis land is the chosen type."
+     },
+     {
+      "name": "Sage of the Skies",
+      "id": 78,
+      "token": false,
+      "tapped": false,
+      "sick": true,
+      "copy_of": null,
+      "face_down": false,
+      "counters": {},
+      "damage": 0,
+      "attached_to": null,
+      "power": 2,
+      "toughness": 3,
+      "img": "https://cards.scryfall.io/normal/front/6/a/6ade6918-6d1d-448d-ab56-93996051e9a9.jpg?1783907412",
+      "cost": "{2}{W}",
+      "type": "Creature \u2014 Human Monk",
+      "text": "When you cast this spell, if you've cast another spell this turn, copy this spell. (The copy becomes a token.)\nFlying, lifelink"
+     }
+    ],
+    "graveyard": [
+     {
+      "name": "Practiced Offense",
+      "id": 97,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/7/9/79c7cf94-c0a1-432d-90d7-7f0599c2e7a8.jpg?1783903699",
+      "cost": "{2}{W}",
+      "type": "Sorcery",
+      "text": "Put a +1/+1 counter on each creature target player controls. Target creature gains your choice of double strike or lifelink until end of turn.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+     },
+     {
+      "name": "Nurturing Pixie",
+      "id": 115,
+      "token": false,
+      "img": "https://cards.scryfall.io/normal/front/0/f/0fe155f6-888b-41a0-a9a0-be7bea998718.jpg?1783911855",
+      "cost": "{W}",
+      "type": "Creature \u2014 Faerie Rogue",
+      "text": "Flying\nWhen this creature enters, return up to one target non-Faerie, nonland permanent you control to its owner's hand. If a permanent was returned this way, put a +1/+1 counter on this creature."
+     }
+    ],
+    "exile": [],
+    "command": [],
+    "mana_open": {
+     "W": 2,
+     "U": 0,
+     "B": 0,
+     "R": 2,
+     "G": 0,
+     "C": 0
+    },
+    "lands_played": 0
+   }
+  },
+  "stack": []
+ },
+ "options": [
+  {
+   "key": "A",
+   "text": "Tap out for Kaito, Bane of Nightmares",
+   "spec": "8::MAIN1::cast::Kaito, Bane of Nightmares::::||8::turn::ai::::::"
+  },
+  {
+   "key": "B",
+   "text": "Keep Spell Snare up: counter their first spell",
+   "spec": "8::turn::keep::Spell Snare::::||9::respond::cast::Spell Snare::spell::any"
+  },
+  {
+   "key": "C",
+   "text": "Keep Spell Snare up: counter a 3+ mana spell only",
+   "spec": "8::turn::keep::Spell Snare::::||9::respond::cast::Spell Snare::spell::cmc3"
+  }
+ ],
+ "seed": 6120509,
+ "status": "published"
+}

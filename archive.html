@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Daily MTG Decision</h1><nav><a href="index.html">Today</a><a href="about.html">How it works</a></nav></header>
+<main><h2 id="title">Archive</h2><ul id="list" class="reasons"><li class="pending">Loading…</li></ul></main>
+<footer>Card images: <a href="https://scryfall.com">Scryfall</a>. Unofficial fan content permitted under the Wizards of the Coast Fan Content Policy.</footer>
+<script type="module">
+import { escapeText } from './app.js';
+const ul = document.getElementById('list');
+fetch('puzzles/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []).then(ix => {
+  ul.innerHTML = ix.length ? ix.map(x => `<li><a href="index.html#${escapeText(x.id)}">${escapeText(x.id)}</a> · turn ${escapeText(x.turn)} · ${escapeText(x.matchup)}</li>`).join('')
+                           : '<li class="pending">No puzzles yet.</li>';
+});
+</script>
+</body></html>

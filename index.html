@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily MTG Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Daily MTG Decision</h1><nav><a href="archive.html">Archive</a><a href="about.html">How it works</a></nav></header>
+<main>
+  <h2 id="title">Loading today's board…</h2>
+  <div id="puzzle"></div>
+  <section id="yesterday"></section>
+</main>
+<div id="zoom" hidden></div>
+<footer>Card images: <a href="https://scryfall.com">Scryfall</a>. Magic: The Gathering is © Wizards of the Coast; this free fan site is unofficial content permitted under the Wizards of the Coast Fan Content Policy and is not approved or endorsed by Wizards.</footer>
+<script src="config.js"></script>
+<script type="module">
+import { boot } from './app.js';
+import { voteApi } from './votes.js';
+boot(document, window, voteApi(window.PUZZLE_CONFIG || {}));
+</script>
+</body></html>
