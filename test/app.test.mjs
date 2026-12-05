@@ -119,3 +119,10 @@ test('a write-in is sent as one reason: the phases, then why, at most 280 charac
   assert.equal(writeInReason({ 'Main 1': 'x'.repeat(400) }, '').length, 280);
   assert.equal(writeInReason({}, ''), '');
 });
+
+test('Other is labelled as such and its votes are noted under the results', async () => {
+  const { writeInHtml: w, otherNote } = await import('../app.js');
+  assert.ok(w({ options: [{ key: 'A' }, { key: 'B' }] }).includes('Other: your own line'));
+  assert.equal(otherNote({ other_votes: 3 }), '3 people chose Other. Their lines are reviewed and the playable ones are tested in a second pass.');
+  assert.equal(otherNote({ other_votes: 0 }), '');
+});

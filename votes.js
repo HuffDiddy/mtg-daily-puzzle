@@ -29,16 +29,16 @@ export function voteApi(config) {
       } catch { return null; }
     },
     render(p, split) {
-      if (!split) return '<p class="note">Vote saved. Results and everyone\'s reasons show here once votes are counted; Forge\'s answer comes tomorrow morning.</p>';
+      if (!split) return '<p class="note">Vote saved. Results and everyone\'s reasons show here once votes are counted; the simulation\'s answer comes tomorrow morning.</p>';
       const counts = split.counts || {};
       const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
       const own = 'ABCD'[p.options.length];
-      const rows = [...p.options, ...(own && counts[own] ? [{ key: own, text: 'Their own line (see why)' }] : [])].map(o => {
+      const rows = [...p.options, ...(own && counts[own] ? [{ key: own, text: 'Other (their lines are in the reasons)' }] : [])].map(o => {
         const pct = Math.round(100 * (counts[o.key] || 0) / total);
         return `<tr><td><b>${escapeText(o.key)}</b> ${escapeText(o.text)}</td><td><div class="bar v"><span style="width:${pct}%"></span></div>${pct}% <small>(${counts[o.key] || 0})</small></td></tr>`;
       }).join('');
       const reasons = (split.reasons || []).map(x => `<li><b>${escapeText(x.option)}</b> ${escapeText(x.reason)}</li>`).join('');
-      return `<h3>How people voted</h3><table class="results"><tbody>${rows}</tbody></table>${reasons ? `<h4>Why</h4><ul class="reasons">${reasons}</ul>` : ''}<p class="note">Forge plays every option out tonight; the answer shows tomorrow.</p>`;
+      return `<h3>How people voted</h3><table class="results"><tbody>${rows}</tbody></table>${reasons ? `<h4>Why</h4><ul class="reasons">${reasons}</ul>` : ''}<p class="note">Every option gets simulated tonight; the answer shows tomorrow.</p>`;
     },
   };
 }

@@ -124,7 +124,7 @@ export function writeInKey(p) { return 'ABCD'[(p.options || []).length] || 'D'; 
 
 export function writeInHtml(p) {
   const k = escapeText(writeInKey(p));
-  return `<label class="writein"><input type="radio" name="opt" value="${k}" required> <b>${k}</b> Your own line
+  return `<label class="writein"><input type="radio" name="opt" value="${k}" required> <b>${k}</b> Other: your own line
     <ol class="plan">${WRITE_PHASES.map(([ph, eg]) => `<li><span class="phn">${ph}</span> <input name="w_${ph.replace(/ /g, '_')}" maxlength="60" placeholder="${escapeText(eg)}"></li>`).join('')}</ol></label>`;
 }
 
@@ -133,6 +133,12 @@ export function writeInReason(fields, why) {
   if (!plan) return '';
   const w = String(why || '').trim();
   return (plan + (w ? ` — why: ${w}` : '')).slice(0, 280);
+}
+
+export function otherNote(result) {
+  const n = (result && result.other_votes) || 0;
+  if (!n) return '';
+  return `${n} ${n === 1 ? 'person' : 'people'} chose Other. Their lines are reviewed and the playable ones are tested in a second pass.`;
 }
 
 export function manaLine(m) {
@@ -176,12 +182,13 @@ async function getJson(url) {
 
 function resultsHtml(p, result) {
   const rows = resultRows(result);
-  if (rows.pending) return `<p class="pending">Forge plays every option out tonight; results show here tomorrow morning.</p>`;
+  if (rows.pending) return `<p class="pending">Every option gets simulated tonight; results show here tomorrow morning.</p>`;
   const best = rows.reduce((a, b) => (b.pct > a.pct ? b : a));
-  return `<table class="results"><thead><tr><th>Play</th><th>Forge wins</th><th>Votes</th></tr></thead><tbody>${rows.map(r => `
+  return `<table class="results"><thead><tr><th>Play</th><th>Wins in simulation</th><th>Votes</th></tr></thead><tbody>${rows.map(r => `
     <tr class="${r === best ? 'best' : ''}"><td><b>${escapeText(r.key)}</b> ${escapeText(r.text)}</td>
     <td><div class="bar"><span style="width:${r.pct}%"></span></div>${r.pct}% <small>(${r.lo}-${r.hi}%, ${r.n} games)</small></td>
     <td><div class="bar v"><span style="width:${r.votePct}%"></span></div>${r.votePct}% <small>(${r.votes})</small></td></tr>`).join('')}</tbody></table>
+    ${otherNote(result) ? `<p class="note">${escapeText(otherNote(result))}</p>` : ''}
     ${result.close ? '<p class="note">Close call: the ranges overlap, so either play is defensible.</p>' : ''}
     ${(result.reasons || []).length ? `<h4>What people said</h4><ul class="reasons">${result.reasons.map(x => `<li><b>${escapeText(x.option)}</b> ${escapeText(x.reason)}</li>`).join('')}</ul>` : ''}`;
 }
