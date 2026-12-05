@@ -26,7 +26,7 @@ function tally(rows, puzzle, visitor) {
     if (r.puzzle !== puzzle) return;
     counts[r.option] = (counts[r.option] || 0) + 1;
     if (r.visitor === visitor) voted = true;
-    if (r.reason) reasons.push({ option: r.option, nick: r.nick, reason: r.reason });
+    if (r.reason) reasons.push({ option: r.option, reason: r.reason });   // nicknames stay in the Sheet
   });
   var out = { counts: counts };
   if (voted) out.reasons = reasons.slice(-50);

@@ -50,3 +50,10 @@ test('without a vote URL the page still works and says votes stay local', () => 
   const html = voteApi({}).render({ options: [{ key: 'A', text: 'x' }] }, null);
   assert.ok(/saved/i.test(html));
 });
+
+test('nicknames never leave the sheet: the split carries reasons without them', () => {
+  const rows = [];
+  gs.upsert(rows, { puzzle: 'p', visitor: 'v1', option: 'A', reason: 'tempo', nick: 'Ryan' });
+  const t = gs.tally(rows, 'p', 'v1');
+  assert.equal(JSON.stringify(t).includes('Ryan'), false);
+});

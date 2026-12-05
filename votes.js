@@ -36,7 +36,7 @@ export function voteApi(config) {
         const pct = Math.round(100 * (counts[o.key] || 0) / total);
         return `<tr><td><b>${escapeText(o.key)}</b> ${escapeText(o.text)}</td><td><div class="bar v"><span style="width:${pct}%"></span></div>${pct}% <small>(${counts[o.key] || 0})</small></td></tr>`;
       }).join('');
-      const reasons = (split.reasons || []).map(x => `<li><b>${escapeText(x.option)}</b> ${escapeText(x.reason)}${x.nick ? ` <small>— ${escapeText(x.nick)}</small>` : ''}</li>`).join('');
+      const reasons = (split.reasons || []).map(x => `<li><b>${escapeText(x.option)}</b> ${escapeText(x.reason)}</li>`).join('');
       return `<h3>How people voted</h3><table class="results"><tbody>${rows}</tbody></table>${reasons ? `<h4>Why</h4><ul class="reasons">${reasons}</ul>` : ''}<p class="note">Forge plays every option out tonight; the answer shows tomorrow.</p>`;
     },
   };
