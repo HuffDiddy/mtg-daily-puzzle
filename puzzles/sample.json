@@ -7,6 +7,15 @@
  },
  "turn": 8,
  "phase": "MAIN1",
+ "context": {
+  "game_turn": 8,
+  "your_turn": 4,
+  "on_play": false,
+  "phase": "Main 1",
+  "land_played": false,
+  "combat": "not yet",
+  "stack": []
+ },
  "hero": "A",
  "board": {
   "turn": 8,
@@ -158,11 +167,13 @@
     "command": [],
     "mana_open": {
      "W": 0,
-     "U": 5,
-     "B": 4,
+     "U": 3,
+     "B": 3,
      "R": 0,
      "G": 0,
-     "C": 0
+     "C": 0,
+     "sources": 3,
+     "lands": 3
     },
     "lands_played": 0
    },
@@ -224,7 +235,7 @@
       "id": 78,
       "token": false,
       "tapped": false,
-      "sick": true,
+      "sick": false,
       "copy_of": null,
       "face_down": false,
       "counters": {},
@@ -261,12 +272,14 @@
     "exile": [],
     "command": [],
     "mana_open": {
-     "W": 2,
+     "W": 0,
      "U": 0,
      "B": 0,
-     "R": 2,
+     "R": 0,
      "G": 0,
-     "C": 0
+     "C": 0,
+     "sources": 0,
+     "lands": 0
     },
     "lands_played": 0
    }
@@ -276,20 +289,46 @@
  "options": [
   {
    "key": "A",
-   "text": "Tap out for Kaito, Bane of Nightmares",
-   "spec": "8::MAIN1::cast::Kaito, Bane of Nightmares::::||8::turn::ai::::::"
+   "title": "Tap out for Kaito, Bane of Nightmares",
+   "text": "Main 1: play Watery Grave, cast Kaito, Bane of Nightmares \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: nothing",
+   "phases": [
+    {
+     "phase": "Main 1",
+     "do": "play Watery Grave, cast Kaito, Bane of Nightmares"
+    },
+    {
+     "phase": "Combat",
+     "do": "attack with Spyglass Siren"
+    },
+    {
+     "phase": "Main 2",
+     "do": "nothing"
+    }
+   ]
   },
   {
    "key": "B",
-   "text": "Keep Spell Snare up: counter their first spell",
-   "spec": "8::turn::keep::Spell Snare::::||9::respond::cast::Spell Snare::spell::any"
-  },
-  {
-   "key": "C",
-   "text": "Keep Spell Snare up: counter a 3+ mana spell only",
-   "spec": "8::turn::keep::Spell Snare::::||9::respond::cast::Spell Snare::spell::cmc3"
+   "title": "Keep Spell Snare up: counter their first spell",
+   "text": "Main 1: play Watery Grave \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: pass with mana up for Spell Snare \u2192 Their turn: Spell Snare on the first spell it can hit",
+   "phases": [
+    {
+     "phase": "Main 1",
+     "do": "play Watery Grave"
+    },
+    {
+     "phase": "Combat",
+     "do": "attack with Spyglass Siren"
+    },
+    {
+     "phase": "Main 2",
+     "do": "pass with mana up for Spell Snare"
+    },
+    {
+     "phase": "Their turn",
+     "do": "Spell Snare on the first spell it can hit"
+    }
+   ]
   }
  ],
- "seed": 6120509,
  "status": "published"
 }

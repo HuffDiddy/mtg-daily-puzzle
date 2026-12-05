@@ -25,7 +25,7 @@ h2#title{font:600 clamp(24px,4vw,34px)/1.1 "Barlow Condensed",Inter,sans-serif;m
 .card.sick{outline:2px dashed #ffffff55;outline-offset:-3px}
 .card.text{display:flex;flex-direction:column;gap:2px;padding:5px;font-size:11px;line-height:1.2}
 .card.text b{font-size:12px}.card.text i{color:var(--gold);font-style:normal}.card.text small{color:var(--dim)}
-.ctr{position:absolute;left:3px;bottom:3px;background:#000c;color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
+.ctr{position:absolute;left:3px;top:3px;background:#000c;color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
 .pt{position:absolute;right:3px;bottom:3px;background:#f3e9d2;color:#111;font:700 12px "Barlow Condensed",sans-serif;padding:0 5px;border-radius:4px}
 .empty{color:#ffffff40;font-size:13px}
 .pile summary{cursor:pointer;color:var(--dim)}.pile[open]{flex-basis:100%}.pile .row{margin-top:6px}
@@ -58,3 +58,18 @@ h2#title{font:600 clamp(24px,4vw,34px)/1.1 "Barlow Condensed",Inter,sans-serif;m
 #zoom img{max-width:min(92vw,420px);max-height:90vh;border-radius:14px}
 footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,10px) 40px;color:var(--dim);font-size:13px}
 @media(max-width:600px){.card{width:64px}.zone.lands .card{width:44px}.hand .card{width:76px}.results{font-size:13px}}
+
+/* 2026-12-05: phase tracker, status chips, readable lands, whole-turn options */
+.phases{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 8px;flex-wrap:wrap}
+.ph{flex:1;min-width:58px;text-align:center;padding:6px 4px;border-radius:6px;background:#16233a;color:#ffffff60;font:600 13px "Barlow Condensed",Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;border:1px solid #2a3c5c}
+.ph.past{color:#ffffff38;background:#111b2c}
+.ph.on{background:var(--gold);color:#111;border-color:var(--gold);box-shadow:0 0 12px #e8b44a66}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:#1c2a40;border:1px solid #33496b;border-radius:999px;padding:3px 10px;font-size:13px}
+.cap{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:9px;line-height:1.15;padding:1px 2px;text-align:center;white-space:normal}
+.plan{margin:4px 0 0 22px;padding:0;list-style:none}
+.plan li{margin:2px 0}
+.phn{display:inline-block;min-width:74px;color:var(--gold);font:600 13px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase}
+@media(max-width:600px){.ph{min-width:44px;font-size:11px;padding:5px 2px}.phn{min-width:62px}}
+.zone.lands .card.tapped{transform:none;margin:0;filter:brightness(.5) saturate(.6)}
+.zone.lands .card.tapped .cap{background:#5a1d1d;filter:brightness(2)}

@@ -16,12 +16,14 @@ function pt(c) {
   return `<span class="pt">${escapeText(c.power)}/${escapeText(c.toughness)}</span>`;
 }
 
+const cap = c => (/\bLand\b/.test(c.type || '') ? `<span class="cap">${escapeText(c.name)}${c.tapped ? ' (tapped)' : ''}</span>` : '');
+
 export function cardHtml(c) {
   const cls = ['card', c.img ? 'img' : 'text', c.tapped ? 'tapped' : '', c.sick ? 'sick' : '', c.token ? 'token' : ''].filter(Boolean).join(' ');
   const name = escapeText(c.name);
   const data = `data-name="${name}" data-img="${escapeText(c.img || '')}"`;
   if (c.img) {
-    return `<div class="${cls}" ${data} tabindex="0"><img src="${escapeText(c.img)}" alt="${name}" loading="lazy">${counters(c)}${c.img && (c.power != null) ? pt(c) : ''}</div>`;
+    return `<div class="${cls}" ${data} tabindex="0"><img src="${escapeText(c.img)}" alt="${name}" loading="lazy">${counters(c)}${c.img && (c.power != null) ? pt(c) : ''}${cap(c)}</div>`;
   }
   return `<div class="${cls}" ${data} tabindex="0"><b>${name}</b><i>${escapeText(c.cost || '')}</i><small>${escapeText(c.token ? 'Token' : (c.type || ''))}</small>${counters(c)}${pt(c)}</div>`;
 }
@@ -67,6 +69,63 @@ export function resultRows(result) {
   }));
 }
 
+// ------------------------------------------------------------------ turn context (2026-12-05, owner: be explicit)
+const PHASES = ['Upkeep', 'Draw', 'Main 1', 'Combat', 'Main 2', 'End'];
+const FORGE_PHASE = { UNTAP: 'Upkeep', UPKEEP: 'Upkeep', DRAW: 'Draw', MAIN1: 'Main 1', MAIN2: 'Main 2', END_OF_TURN: 'End', CLEANUP: 'End' };
+
+export function contextOf(p) {
+  if (p.context) return p.context;
+  const b = p.board || {};
+  const t = b.turn ?? p.turn ?? 0;
+  const raw = b.phase || p.phase || 'MAIN1';
+  const phase = FORGE_PHASE[raw] || (String(raw).startsWith('COMBAT') ? 'Combat' : 'Main 1');
+  const me = (b.players || {})[p.hero || b.active || 'A'] || {};
+  const i = PHASES.indexOf(phase);
+  return {
+    game_turn: t, your_turn: Math.floor((t + 1) / 2), on_play: t % 2 === 1, phase,
+    land_played: !!me.lands_played, combat: i > 3 ? 'done' : (i === 3 ? 'now' : 'not yet'),
+    stack: (b.stack || []).map(e => e.card),
+  };
+}
+
+export function titleText(p) {
+  const c = contextOf(p);
+  return `Your turn ${c.your_turn} (game turn ${c.game_turn}), ${c.phase}: ${p.decks?.us ?? 'You'} vs ${p.decks?.them ?? 'Opponent'}`;
+}
+
+export function phaseBar(c) {
+  const at = PHASES.indexOf(c.phase);
+  return `<ol class="phases" aria-label="Turn phases">${PHASES.map((ph, i) =>
+    `<li class="ph${i === at ? ' on' : (i < at ? ' past' : '')}"${i === at ? ' aria-current="step"' : ''}>${ph}</li>`).join('')}</ol>`;
+}
+
+export function statusChips(c) {
+  const chips = [
+    c.on_play ? 'On the play' : 'On the draw',
+    `Land drop: ${c.land_played ? 'played' : 'not played yet'}`,
+    `Combat: ${c.combat}`,
+    `Stack: ${c.stack && c.stack.length ? c.stack.join(', ') : 'empty'}`,
+  ];
+  return `<div class="chips">${chips.map(x => `<span class="chip">${escapeText(x)}</span>`).join('')}</div>`;
+}
+
+export function optionHtml(o) {
+  const body = Array.isArray(o.phases) && o.phases.length
+    ? `<ol class="plan">${o.phases.map(x => `<li><span class="phn">${escapeText(x.phase)}</span> ${escapeText(x.do)}</li>`).join('')}</ol>`
+    : ` ${escapeText(o.text)}`;
+  return `<label><input type="radio" name="opt" value="${escapeText(o.key)}" required> <b>${escapeText(o.key)}</b>${body}</label>`;
+}
+
+export function manaLine(m) {
+  m = m || {};
+  const n = m.sources ?? Object.keys(m).filter(k => /^[WUBRGC]$/.test(k)).reduce((s, k) => Math.max(s, m[k] || 0), 0);
+  if (!n) return 'Untapped: no mana';
+  const what = m.lands === n ? `${n} land${n > 1 ? 's' : ''}` : `${n} mana source${n > 1 ? 's' : ''}`;
+  const cols = ['W', 'U', 'B', 'R', 'G', 'C'].filter(k => m[k] > 0);
+  if (cols.every(k => m[k] === n)) return `Untapped: ${what} (each makes ${cols.join(' or ')})`;
+  return `Untapped: ${what} (${cols.map(k => `${k} from ${m[k]}`).join(', ')})`;
+}
+
 // ------------------------------------------------------------------ page (browser only)
 function zone(title, cards, cls = '') {
   return `<div class="zone ${cls}"><div class="row">${cards.map(cardHtml).join('') || '<span class="empty">—</span>'}</div></div>`;
@@ -76,22 +135,18 @@ function pile(label, cards) {
   return `<details class="pile"><summary>${escapeText(label)} <b>${cards.length}</b></summary><div class="row">${cards.map(cardHtml).join('') || '<span class="empty">empty</span>'}</div></details>`;
 }
 
-function mana(m) {
-  const cols = Object.keys(m).filter(k => m[k] > 0);
-  return cols.length ? cols.map(k => `<span class="mana m${k}">${k}${m[k] > 1 ? '×' + m[k] : ''}</span>`).join('') : '<span class="mana">none</span>';
-}
-
 export function renderBoard(p) {
   const L = boardLayout(p);
   const head = (s, who) => `<div class="pinfo"><span class="life">${escapeText(s.life ?? '?')}</span><span>${who}</span>
     <span>Hand ${escapeText(s.handSize ?? '?')}</span><span>Library ${escapeText(s.library ?? '?')}</span>
     ${pile('Graveyard', s.graveyard)}${pile('Exile', s.exile)}</div>`;
   const stack = L.stack.length ? `<div class="stack"><b>Stack</b>${L.stack.map(e => `<div>${escapeText(e.card)}: ${escapeText(e.text)}</div>`).join('')}</div>` : '';
-  return `<section class="board">
+  const c = contextOf(p);
+  return `${phaseBar(c)}${statusChips(c)}<section class="board">
     <div class="side them">${head(L.them, escapeText(p.decks?.them || 'Opponent'))}${zone('', L.them.others, 'creatures')}${zone('', L.them.lands, 'lands')}</div>
     ${stack}
     <div class="side us">${zone('', L.us.others, 'creatures')}${zone('', L.us.lands, 'lands')}
-      ${head(L.us, escapeText(p.decks?.us || 'You'))}<div class="manaopen">Untapped mana sources ${mana(L.us.mana)} · lands played this turn ${escapeText(L.us.landsPlayed ?? 0)}</div></div>
+      ${head(L.us, escapeText(p.decks?.us || 'You'))}<div class="manaopen">${escapeText(manaLine(L.us.mana))}</div></div>
     <div class="hand">${(L.us.hand || []).map(cardHtml).join('')}</div>
   </section>`;
 }
@@ -122,10 +177,9 @@ export async function boot(doc, win, voteApi) {
   if (!p) { main.innerHTML = '<p class="pending">That puzzle isn\'t up yet. Try again in a few minutes.</p>'; doc.getElementById('title').textContent = 'Daily MTG Decision'; return; }
   const yIdx = index.findIndex(x => x.id === todayId) + 1;
   const prevId = index[yIdx] && index[yIdx].id;
-  doc.getElementById("title").textContent = `Turn ${p.turn}, your main phase: ${p.decks.us} vs ${p.decks.them}`;
+  doc.getElementById("title").textContent = titleText(p);
   main.innerHTML = `${renderBoard(p)}
-    <form id="vote" class="options"><h3>Your play?</h3>${p.options.map(o => `
-      <label><input type="radio" name="opt" value="${escapeText(o.key)}" required> <b>${escapeText(o.key)}</b> ${escapeText(o.text)}</label>`).join('')}
+    <form id="vote" class="options"><h3>Your play this turn?</h3>${p.options.map(optionHtml).join('')}
       <textarea name="why" maxlength="280" placeholder="Why? (optional, 280 characters)"></textarea>
       <input name="nick" maxlength="24" placeholder="Nickname (optional)">
       <button type="submit">Lock it in</button></form><div id="after"></div>`;
