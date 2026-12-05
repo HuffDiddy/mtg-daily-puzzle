@@ -151,6 +151,31 @@ export function manaLine(m) {
   return `Untapped: ${what} (${cols.map(k => `${k} from ${m[k]}`).join(', ')})`;
 }
 
+// ------------------------------------------------------------------ primer (owner, 2026-12-05): what you'd know before the spot
+export function scenarioText(sc) {
+  if (!sc || !sc.game) return '';
+  const g = sc.game === 1 ? 'Game 1'
+    : sc.game === 2 ? `Game 2, you ${sc.match === '1-0' ? 'won' : 'lost'} game 1`
+    : `Game 3, the match is ${sc.match}`;
+  const r = sc.round === 1 ? 'Round 1 of the event, no matches played yet' : `Round ${sc.round}, you are ${sc.record}`;
+  return `${g} · ${r}`;
+}
+
+export function primerHtml(p) {
+  const pr = p.primer;
+  if (!pr) return '';
+  const groups = (pr.deck || []).map(g => `<div class="dgroup"><h4>${escapeText(g.group)} <small>${g.cards.reduce((a, c) => a + c.n, 0)}</small></h4>
+    <ul>${g.cards.map(c => `<li><b>${escapeText(c.n)}</b> <span class="dcard" data-img="${escapeText(c.img || '')}" data-name="${escapeText(c.name)}">${escapeText(c.name)}</span></li>`).join('')}</ul></div>`).join('');
+  const side = (pr.sideboard || []).length ? `<details class="side15"><summary>Sideboard</summary><ul>${pr.sideboard.map(c => `<li><b>${escapeText(c.n)}</b> ${escapeText(c.name)}</li>`).join('')}</ul></details>` : '';
+  const sc = scenarioText(pr.scenario);
+  return `<section class="primer">
+    <h3>Before you look: you're on ${escapeText(p.decks?.us ?? 'your deck')}, facing ${escapeText(p.decks?.them ?? 'the opponent')}</h3>
+    ${sc ? `<p class="scenario">${escapeText(sc)}</p>` : ''}
+    ${pr.plan ? `<p class="dplan"><b>The plan:</b> ${escapeText(pr.plan)}</p>` : ''}
+    <div class="decklist">${groups}</div>${side}
+    <button type="button" id="start">Show me the board</button></section>`;
+}
+
 // ------------------------------------------------------------------ page (browser only)
 function zone(title, cards, cls = '') {
   return `<div class="zone ${cls}"><div class="row">${cards.map(cardHtml).join('') || '<span class="empty">—</span>'}</div></div>`;
@@ -204,11 +229,17 @@ export async function boot(doc, win, voteApi) {
   const yIdx = index.findIndex(x => x.id === todayId) + 1;
   const prevId = index[yIdx] && index[yIdx].id;
   doc.getElementById("title").textContent = titleText(p);
-  main.innerHTML = `${renderBoard(p)}
+  main.innerHTML = `${primerHtml(p)}<div id="spot">${renderBoard(p)}
     <form id="vote" class="options"><h3>Your play this turn?</h3>${p.options.map(optionHtml).join('')}${writeInHtml(p)}
       <textarea name="why" maxlength="280" placeholder="Why? (optional, 280 characters)"></textarea>
       <input name="nick" maxlength="24" placeholder="Nickname (optional)">
-      <button type="submit">Lock it in</button></form><div id="after"></div>`;
+      <button type="submit">Lock it in</button></form><div id="after"></div></div>`;
+  const spot = doc.getElementById('spot'), start = doc.getElementById('start');
+  if (start) {
+    spot.hidden = !canSeeAnswers(p.id, win.localStorage);
+    start.textContent = spot.hidden ? 'Show me the board' : 'Board below';
+    start.addEventListener('click', () => { spot.hidden = false; spot.scrollIntoView({ behavior: 'smooth' }); });
+  }
   const own = doc.querySelector('.writein input[type=radio]');
   doc.querySelectorAll('.writein input[name^="w_"]').forEach(i => i.addEventListener('focus', () => { own.checked = true; }));
   const store = win.localStorage;
@@ -240,7 +271,7 @@ export async function boot(doc, win, voteApi) {
     y.innerHTML = yp ? `<h2>Yesterday's puzzle</h2><p>Turn ${escapeText(yp.turn)}: ${escapeText(yp.decks.us)} vs ${escapeText(yp.decks.them)} · <a href="#${escapeText(prevId)}">see the board</a></p>${resultsHtml(yp, yr)}` : '';
   }
   doc.addEventListener('click', ev => {
-    const c = ev.target.closest && ev.target.closest('.card');
+    const c = ev.target.closest && ev.target.closest('.card, .dcard');
     const z = doc.getElementById('zoom');
     if (c && c.dataset.img) {
       const im = doc.createElement('img');

@@ -126,3 +126,25 @@ test('Other is labelled as such and its votes are noted under the results', asyn
   assert.equal(otherNote({ other_votes: 3 }), '3 people chose Other. Their lines are reviewed and the playable ones are tested in a second pass.');
   assert.equal(otherNote({ other_votes: 0 }), '');
 });
+
+test('the primer says where we are in the match', async () => {
+  const { scenarioText } = await import('../app.js');
+  assert.equal(scenarioText({ game: 1, match: '0-0', round: 1, record: '0-0' }), 'Game 1 · Round 1 of the event, no matches played yet');
+  assert.equal(scenarioText({ game: 2, match: '0-1', round: 3, record: '1-1' }), 'Game 2, you lost game 1 · Round 3, you are 1-1');
+  assert.equal(scenarioText({ game: 2, match: '1-0', round: 2, record: '1-0' }), 'Game 2, you won game 1 · Round 2, you are 1-0');
+  assert.equal(scenarioText({ game: 3, match: '1-1', round: 4, record: '2-1' }), 'Game 3, the match is 1-1 · Round 4, you are 2-1');
+  assert.equal(scenarioText({}), '');
+});
+
+test('the primer lists the deck by group with counts, escaped, and the plan', async () => {
+  const { primerHtml } = await import('../app.js');
+  const h = primerHtml({ decks: { us: 'Dimir', them: 'Boros' }, primer: { count: 6, plan: 'Fliers <and> counters.',
+    scenario: { game: 1, match: '0-0', round: 1, record: '0-0' },
+    deck: [{ group: 'Creatures', cards: [{ n: 4, name: 'Spyglass Siren', img: null }] }, { group: 'Lands', cards: [{ n: 2, name: 'Island' }] }],
+    sideboard: [{ n: 3, name: 'Duress' }] } });
+  assert.ok(h.includes('Creatures') && h.includes('4') && h.includes('Spyglass Siren') && h.includes('Lands'));
+  assert.ok(h.includes('Fliers &lt;and&gt; counters.'));
+  assert.ok(h.includes('Game 1') && h.includes('Boros') && h.includes('Duress'));
+  assert.ok(h.includes('id="start"'));
+  assert.equal(primerHtml({ decks: {} }), '');
+});

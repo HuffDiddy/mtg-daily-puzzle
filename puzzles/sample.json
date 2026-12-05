@@ -16,6 +16,214 @@
   "combat": "not yet",
   "stack": []
  },
+ "primer": {
+  "deck": [
+   {
+    "group": "Creatures",
+    "cards": [
+     {
+      "n": 1,
+      "name": "Wan Shi Tong, Librarian",
+      "img": "https://cards.scryfall.io/normal/front/a/0/a0741b09-c94d-4b11-a620-500f9d3c9f39.jpg?1783904733",
+      "cost": "{X}{U}{U}"
+     },
+     {
+      "n": 2,
+      "name": "The Wondrous Wasp",
+      "img": "https://cards.scryfall.io/normal/front/4/8/484e80a4-1d5f-4c27-98a8-ee2ef9d6cbdc.jpg?1783902947",
+      "cost": "{1}{U}"
+     },
+     {
+      "n": 2,
+      "name": "Tishana's Tidebinder",
+      "img": "https://cards.scryfall.io/normal/front/9/0/907b3d1d-8c85-4707-80b5-c4d832df9846.jpg?1783913786",
+      "cost": "{2}{U}"
+     },
+     {
+      "n": 3,
+      "name": "Floodpits Drowner",
+      "img": "https://cards.scryfall.io/normal/front/a/6/a6a62aa3-8edb-4000-8ebd-15ec4b00eed7.jpg?1783909494",
+      "cost": "{1}{U}"
+     },
+     {
+      "n": 4,
+      "name": "Dream Beavers",
+      "img": "https://cards.scryfall.io/normal/front/6/0/600e3bc1-9777-4057-a11e-4f61582636c6.jpg?1783904107",
+      "cost": "{B}"
+     },
+     {
+      "n": 4,
+      "name": "Enduring Curiosity",
+      "img": "https://cards.scryfall.io/normal/front/4/0/40ce3076-dde9-416a-98b2-34e291874df1.jpg?1783909365",
+      "cost": "{2}{U}{U}"
+     },
+     {
+      "n": 4,
+      "name": "Spyglass Siren",
+      "img": "https://cards.scryfall.io/normal/front/d/0/d051f427-77a9-4217-bf4b-c77f05fb2498.jpg?1787681517",
+      "cost": "{U}"
+     }
+    ]
+   },
+   {
+    "group": "Planeswalkers",
+    "cards": [
+     {
+      "n": 1,
+      "name": "The Theorist, Jace Beleren",
+      "img": "https://cards.scryfall.io/normal/front/2/0/20bb8c55-4b0b-425f-8201-b54fa2fdde86.jpg?1788329228",
+      "cost": "{2}{U}{U}"
+     },
+     {
+      "n": 4,
+      "name": "Kaito, Bane of Nightmares",
+      "img": "https://cards.scryfall.io/normal/front/5/5/55a14f30-4ff9-4472-90a6-c3139f1c18e5.jpg?1784963190",
+      "cost": "{2}{U}{B}"
+     }
+    ]
+   },
+   {
+    "group": "Instants and sorceries",
+    "cards": [
+     {
+      "n": 1,
+      "name": "Strategic Betrayal",
+      "img": "https://cards.scryfall.io/normal/front/9/5/95617742-548d-464a-bb89-a858ffa9018f.jpg?1783907371",
+      "cost": "{1}{B}"
+     },
+     {
+      "n": 2,
+      "name": "Bitter Triumph",
+      "img": "https://cards.scryfall.io/normal/front/c/f/cfe118f0-f727-41a6-aaaf-9638fe1dad49.jpg?1793021093",
+      "cost": "{1}{B}"
+     },
+     {
+      "n": 2,
+      "name": "Shoot the Sheriff",
+      "img": "https://cards.scryfall.io/normal/front/1/8/180d6528-c524-4bb8-8a72-b3775cd2c177.jpg?1783911827",
+      "cost": "{1}{B}"
+     },
+     {
+      "n": 2,
+      "name": "Spell Snare",
+      "img": "https://cards.scryfall.io/normal/front/b/7/b7551b61-656e-4f37-b9da-73174db983b7.jpg?1783904479",
+      "cost": "{U}"
+     },
+     {
+      "n": 2,
+      "name": "We Say Thee Nay!",
+      "img": "https://cards.scryfall.io/normal/front/1/3/13b70321-75bd-4d44-b9f6-5f062a5dda0f.jpg?1783902948",
+      "cost": "{1}{U}"
+     },
+     {
+      "n": 3,
+      "name": "Requiting Hex",
+      "img": "https://cards.scryfall.io/normal/front/f/2/f21b0fb7-91b6-403f-a81a-562665961276.jpg?1783904457",
+      "cost": "{B}"
+     }
+    ]
+   },
+   {
+    "group": "Lands",
+    "cards": [
+     {
+      "n": 2,
+      "name": "Hidden Lair",
+      "img": "https://cards.scryfall.io/normal/front/0/7/0742ddb6-71ed-444e-91ad-84f876725a4a.jpg?1783902883",
+      "cost": ""
+     },
+     {
+      "n": 2,
+      "name": "Restless Reef",
+      "img": "https://cards.scryfall.io/normal/front/8/a/8a8121c9-2480-419c-aa9c-5b8b55f65014.jpg?1783913714",
+      "cost": ""
+     },
+     {
+      "n": 2,
+      "name": "Shipwreck Marsh",
+      "img": "https://cards.scryfall.io/normal/front/9/e/9e944c5b-68ac-4a30-bbd4-09a4288319ce.jpg?1788878245",
+      "cost": ""
+     },
+     {
+      "n": 2,
+      "name": "Soulstone Sanctuary",
+      "img": "https://cards.scryfall.io/normal/front/6/4/642553a7-6d0f-483d-a873-3a703786db42.jpg?1783909088",
+      "cost": ""
+     },
+     {
+      "n": 3,
+      "name": "Swamp",
+      "img": "https://cards.scryfall.io/normal/front/b/2/b233b117-9369-45c1-80c5-cc857386b6be.jpg?1791578437",
+      "cost": ""
+     },
+     {
+      "n": 4,
+      "name": "Gloomlake Verge",
+      "img": "https://cards.scryfall.io/normal/front/8/3/83f510b7-4cbd-4883-9c26-c8824bc668ac.jpg?1783909428",
+      "cost": ""
+     },
+     {
+      "n": 4,
+      "name": "Island",
+      "img": "https://cards.scryfall.io/normal/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+      "cost": ""
+     },
+     {
+      "n": 4,
+      "name": "Watery Grave",
+      "img": "https://cards.scryfall.io/normal/front/5/5/5525d6a6-e532-4047-9da4-bfae7927fecc.jpg?1784036860",
+      "cost": ""
+     }
+    ]
+   }
+  ],
+  "count": 60,
+  "sideboard": [
+   {
+    "n": 1,
+    "name": "Disdainful Stroke"
+   },
+   {
+    "n": 1,
+    "name": "Negate"
+   },
+   {
+    "n": 1,
+    "name": "Requiting Hex"
+   },
+   {
+    "n": 1,
+    "name": "The Theorist, Jace Beleren"
+   },
+   {
+    "n": 1,
+    "name": "Tishana's Tidebinder"
+   },
+   {
+    "n": 1,
+    "name": "Wan Shi Tong, Librarian"
+   },
+   {
+    "n": 3,
+    "name": "Day of Black Sun"
+   },
+   {
+    "n": 3,
+    "name": "Duress"
+   },
+   {
+    "n": 3,
+    "name": "Strategic Betrayal"
+   }
+  ],
+  "plan": "Tempo midrange. Cheap fliers and flash creatures chip in early while Spell Snare, We Say Thee Nay! and cheap removal keep their curve off the table. Kaito and Enduring Curiosity turn every hit that connects into extra cards; win by staying ahead on cards and closing in the air.",
+  "scenario": {
+   "game": 2,
+   "match": "0-1",
+   "round": 4,
+   "record": "2-1"
+  }
+ },
  "hero": "A",
  "board": {
   "turn": 8,
@@ -290,11 +498,11 @@
   {
    "key": "A",
    "title": "Tap out for Kaito, Bane of Nightmares",
-   "text": "Main 1: play Watery Grave, cast Kaito, Bane of Nightmares \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: nothing",
+   "text": "Main 1: play Watery Grave untapped (pay 2 life), cast Kaito, Bane of Nightmares \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: nothing",
    "phases": [
     {
      "phase": "Main 1",
-     "do": "play Watery Grave, cast Kaito, Bane of Nightmares"
+     "do": "play Watery Grave untapped (pay 2 life), cast Kaito, Bane of Nightmares"
     },
     {
      "phase": "Combat",
@@ -309,11 +517,11 @@
   {
    "key": "B",
    "title": "Keep Spell Snare up: counter their first spell",
-   "text": "Main 1: play Watery Grave \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: pass with mana up for Spell Snare \u2192 Their turn: Spell Snare on the first spell it can hit",
+   "text": "Main 1: play Watery Grave untapped (pay 2 life) \u2192 Combat: attack with Spyglass Siren \u2192 Main 2: pass with mana up for Spell Snare \u2192 Their turn: Spell Snare on the first spell it can hit",
    "phases": [
     {
      "phase": "Main 1",
-     "do": "play Watery Grave"
+     "do": "play Watery Grave untapped (pay 2 life)"
     },
     {
      "phase": "Combat",
