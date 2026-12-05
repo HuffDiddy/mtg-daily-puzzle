@@ -32,7 +32,8 @@ export function voteApi(config) {
       if (!split) return '<p class="note">Vote saved. Results and everyone\'s reasons show here once votes are counted; Forge\'s answer comes tomorrow morning.</p>';
       const counts = split.counts || {};
       const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
-      const rows = p.options.map(o => {
+      const own = 'ABCD'[p.options.length];
+      const rows = [...p.options, ...(own && counts[own] ? [{ key: own, text: 'Their own line (see why)' }] : [])].map(o => {
         const pct = Math.round(100 * (counts[o.key] || 0) / total);
         return `<tr><td><b>${escapeText(o.key)}</b> ${escapeText(o.text)}</td><td><div class="bar v"><span style="width:${pct}%"></span></div>${pct}% <small>(${counts[o.key] || 0})</small></td></tr>`;
       }).join('');

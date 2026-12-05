@@ -16,14 +16,12 @@ function pt(c) {
   return `<span class="pt">${escapeText(c.power)}/${escapeText(c.toughness)}</span>`;
 }
 
-const cap = c => (/\bLand\b/.test(c.type || '') ? `<span class="cap">${escapeText(c.name)}${c.tapped ? ' (tapped)' : ''}</span>` : '');
-
 export function cardHtml(c) {
   const cls = ['card', c.img ? 'img' : 'text', c.tapped ? 'tapped' : '', c.sick ? 'sick' : '', c.token ? 'token' : ''].filter(Boolean).join(' ');
   const name = escapeText(c.name);
-  const data = `data-name="${name}" data-img="${escapeText(c.img || '')}"`;
+  const data = `data-name="${name}" data-img="${escapeText(c.img || '')}" title="${name}${c.tapped ? ' (tapped)' : ''}"`;
   if (c.img) {
-    return `<div class="${cls}" ${data} tabindex="0"><img src="${escapeText(c.img)}" alt="${name}" loading="lazy">${counters(c)}${c.img && (c.power != null) ? pt(c) : ''}${cap(c)}</div>`;
+    return `<div class="${cls}" ${data} tabindex="0"><img src="${escapeText(c.img)}" alt="${name}" loading="lazy">${counters(c)}${c.img && (c.power != null) ? pt(c) : ''}</div>`;
   }
   return `<div class="${cls}" ${data} tabindex="0"><b>${name}</b><i>${escapeText(c.cost || '')}</i><small>${escapeText(c.token ? 'Token' : (c.type || ''))}</small>${counters(c)}${pt(c)}</div>`;
 }
@@ -99,14 +97,15 @@ export function phaseBar(c) {
     `<li class="ph${i === at ? ' on' : (i < at ? ' past' : '')}"${i === at ? ' aria-current="step"' : ''}>${ph}</li>`).join('')}</ol>`;
 }
 
-export function statusChips(c) {
-  const chips = [
-    c.on_play ? 'On the play' : 'On the draw',
-    `Land drop: ${c.land_played ? 'played' : 'not played yet'}`,
-    `Combat: ${c.combat}`,
-    `Stack: ${c.stack && c.stack.length ? c.stack.join(', ') : 'empty'}`,
-  ];
-  return `<div class="chips">${chips.map(x => `<span class="chip">${escapeText(x)}</span>`).join('')}</div>`;
+export function momentText(c) {
+  const where = {
+    'Upkeep': 'Your upkeep', 'Draw': 'Your draw step', 'Combat': 'Your combat', 'End': 'Your end step',
+    'Main 2': 'Your second main phase, after combat',
+    'Main 1': c.land_played ? 'Your first main phase, land already played' : 'Beginning of your first main phase',
+  }[c.phase] || c.phase;
+  const parts = [where, c.on_play ? 'you are on the play' : 'you are on the draw'];
+  if (c.stack && c.stack.length) parts.push(`on the stack: ${c.stack.join(', ')}`);
+  return escapeText(parts.join(' · '));
 }
 
 export function optionHtml(o) {
@@ -114,6 +113,26 @@ export function optionHtml(o) {
     ? `<ol class="plan">${o.phases.map(x => `<li><span class="phn">${escapeText(x.phase)}</span> ${escapeText(x.do)}</li>`).join('')}</ol>`
     : ` ${escapeText(o.text)}`;
   return `<label><input type="radio" name="opt" value="${escapeText(o.key)}" required> <b>${escapeText(o.key)}</b>${body}</label>`;
+}
+
+// Write-in (owner, 2026-12-05): a line of your own, one field per phase. Votes take A-D, so it gets the next letter
+// and travels in the reason field; Forge can't test it automatically.
+const WRITE_PHASES = [['Main 1', 'e.g. play Island, cast nothing'], ['Combat', 'e.g. no attack, keep Siren back to block'],
+  ['Main 2', 'e.g. pass with Spell Snare up'], ['Their turn', 'e.g. Snare their 2-drop']];
+
+export function writeInKey(p) { return 'ABCD'[(p.options || []).length] || 'D'; }
+
+export function writeInHtml(p) {
+  const k = escapeText(writeInKey(p));
+  return `<label class="writein"><input type="radio" name="opt" value="${k}" required> <b>${k}</b> Your own line
+    <ol class="plan">${WRITE_PHASES.map(([ph, eg]) => `<li><span class="phn">${ph}</span> <input name="w_${ph.replace(/ /g, '_')}" maxlength="60" placeholder="${escapeText(eg)}"></li>`).join('')}</ol></label>`;
+}
+
+export function writeInReason(fields, why) {
+  const plan = WRITE_PHASES.map(([ph]) => [ph, String((fields || {})[ph] || '').trim()]).filter(x => x[1]).map(([ph, v]) => `${ph}: ${v}`).join(' · ');
+  if (!plan) return '';
+  const w = String(why || '').trim();
+  return (plan + (w ? ` — why: ${w}` : '')).slice(0, 280);
 }
 
 export function manaLine(m) {
@@ -142,7 +161,7 @@ export function renderBoard(p) {
     ${pile('Graveyard', s.graveyard)}${pile('Exile', s.exile)}</div>`;
   const stack = L.stack.length ? `<div class="stack"><b>Stack</b>${L.stack.map(e => `<div>${escapeText(e.card)}: ${escapeText(e.text)}</div>`).join('')}</div>` : '';
   const c = contextOf(p);
-  return `${phaseBar(c)}${statusChips(c)}<section class="board">
+  return `${phaseBar(c)}<p class="moment">${momentText(c)}</p><section class="board">
     <div class="side them">${head(L.them, escapeText(p.decks?.them || 'Opponent'))}${zone('', L.them.others, 'creatures')}${zone('', L.them.lands, 'lands')}</div>
     ${stack}
     <div class="side us">${zone('', L.us.others, 'creatures')}${zone('', L.us.lands, 'lands')}
@@ -179,10 +198,12 @@ export async function boot(doc, win, voteApi) {
   const prevId = index[yIdx] && index[yIdx].id;
   doc.getElementById("title").textContent = titleText(p);
   main.innerHTML = `${renderBoard(p)}
-    <form id="vote" class="options"><h3>Your play this turn?</h3>${p.options.map(optionHtml).join('')}
+    <form id="vote" class="options"><h3>Your play this turn?</h3>${p.options.map(optionHtml).join('')}${writeInHtml(p)}
       <textarea name="why" maxlength="280" placeholder="Why? (optional, 280 characters)"></textarea>
       <input name="nick" maxlength="24" placeholder="Nickname (optional)">
       <button type="submit">Lock it in</button></form><div id="after"></div>`;
+  const own = doc.querySelector('.writein input[type=radio]');
+  doc.querySelectorAll('.writein input[name^="w_"]').forEach(i => i.addEventListener('focus', () => { own.checked = true; }));
   const store = win.localStorage;
   const showAfter = async () => {
     const after = doc.getElementById('after');
@@ -195,7 +216,13 @@ export async function boot(doc, win, voteApi) {
     e.preventDefault();
     const f = new FormData(e.target);
     const opt = f.get('opt');
-    if (voteApi) await voteApi.send(p.id, opt, String(f.get('why') || ''), String(f.get('nick') || ''), store);
+    let why = String(f.get('why') || '');
+    if (opt === writeInKey(p)) {
+      const fields = Object.fromEntries(WRITE_PHASES.map(([ph]) => [ph, String(f.get('w_' + ph.replace(/ /g, '_')) || '')]));
+      why = writeInReason(fields, why);
+      if (!why) { alert('Fill in at least one phase for your own line.'); return; }
+    }
+    if (voteApi) await voteApi.send(p.id, opt, why, String(f.get('nick') || ''), store);
     markVoted(p.id, opt, store);
     showAfter();
   });

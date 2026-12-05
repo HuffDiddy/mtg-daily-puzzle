@@ -54,7 +54,7 @@ test('escapeText covers quotes and ampersands', () => {
 });
 
 // ------------------------------------------------------------------ 2026-12-05 clarity (owner's circled screenshot)
-import { contextOf, phaseBar, statusChips, titleText, optionHtml, manaLine } from '../app.js';
+import { contextOf, phaseBar, momentText, titleText, optionHtml, manaLine, writeInHtml, writeInKey, writeInReason } from '../app.js';
 
 const P = {
   turn: 8, phase: 'MAIN1', decks: { us: 'Dimir', them: 'Boros' }, hero: 'A',
@@ -79,14 +79,11 @@ test('the phase bar lights the current phase and dims the ones passed', () => {
   assert.match(h, /class="ph"[^>]*>Combat/);
 });
 
-test('status chips say land, combat and stack in words', () => {
-  const h = statusChips(contextOf(P));
-  assert.ok(h.includes('On the draw'));
-  assert.ok(h.includes('Land drop: not played yet'));
-  assert.ok(h.includes('Combat: not yet'));
-  assert.ok(h.includes('Stack: empty'));
-  const h2 = statusChips({ ...contextOf(P), land_played: true, combat: 'done', stack: ['Shock<b>'] });
-  assert.ok(h2.includes('Land drop: played') && h2.includes('Combat: done') && h2.includes('Shock&lt;b&gt;'));
+test('the moment is one plain sentence (owner: "beginning of first main phase")', () => {
+  assert.equal(momentText(contextOf(P)), 'Beginning of your first main phase · you are on the draw');
+  assert.equal(momentText({ ...contextOf(P), land_played: true }), 'Your first main phase, land already played · you are on the draw');
+  assert.equal(momentText({ ...contextOf(P), phase: 'Main 2', combat: 'done', on_play: true }), 'Your second main phase, after combat · you are on the play');
+  assert.equal(momentText({ ...contextOf(P), stack: ['Shock<b>'] }), 'Beginning of your first main phase · you are on the draw · on the stack: Shock&lt;b&gt;');
 });
 
 test('an option with phases lists each phase in order, escaped', () => {
@@ -102,7 +99,23 @@ test('the mana line counts untapped lands once each', () => {
   assert.equal(manaLine({ U: 0, sources: 0, lands: 0 }), 'Untapped: no mana');
 });
 
-test('land cards carry their name so a land row is readable', () => {
+test('lands carry no caption; a tapped land is turned sideways', () => {
   const h = cardHtml({ name: 'Watery Grave', type: 'Land — Island Swamp', img: 'https://cards.scryfall.io/x.jpg', tapped: true });
-  assert.ok(h.includes('class="cap"') && h.includes('Watery Grave') && h.includes('tapped'));
+  assert.ok(!h.includes('class="cap"'));
+  assert.ok(h.includes('tapped') && h.includes('title="Watery Grave (tapped)"'));
+});
+
+test('the write-in takes the next letter and has a field per phase', () => {
+  const p = { options: [{ key: 'A' }, { key: 'B' }] };
+  assert.equal(writeInKey(p), 'C');
+  const h = writeInHtml(p);
+  for (const ph of ['Main 1', 'Combat', 'Main 2', 'Their turn']) assert.ok(h.includes(ph));
+  assert.ok(h.includes('value="C"'));
+});
+
+test('a write-in is sent as one reason: the phases, then why, at most 280 characters', () => {
+  assert.equal(writeInReason({ 'Main 1': 'play Island', Combat: 'no attack, Siren blocks', 'Main 2': '', 'Their turn': '' }, 'they have a 2-drop payoff'),
+    'Main 1: play Island · Combat: no attack, Siren blocks — why: they have a 2-drop payoff');
+  assert.equal(writeInReason({ 'Main 1': 'x'.repeat(400) }, '').length, 280);
+  assert.equal(writeInReason({}, ''), '');
 });

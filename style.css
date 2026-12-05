@@ -59,17 +59,19 @@ h2#title{font:600 clamp(24px,4vw,34px)/1.1 "Barlow Condensed",Inter,sans-serif;m
 footer{max-width:1100px;margin:0 auto;padding:20px max(3vw,10px) 40px;color:var(--dim);font-size:13px}
 @media(max-width:600px){.card{width:64px}.zone.lands .card{width:44px}.hand .card{width:76px}.results{font-size:13px}}
 
-/* 2026-12-05: phase tracker, status chips, readable lands, whole-turn options */
+/* 2026-12-05: phase tracker, moment line, whole-turn options, write-in */
 .phases{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 8px;flex-wrap:wrap}
 .ph{flex:1;min-width:58px;text-align:center;padding:6px 4px;border-radius:6px;background:#16233a;color:#ffffff60;font:600 13px "Barlow Condensed",Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;border:1px solid #2a3c5c}
 .ph.past{color:#ffffff38;background:#111b2c}
 .ph.on{background:var(--gold);color:#111;border-color:var(--gold);box-shadow:0 0 12px #e8b44a66}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.chip{background:#1c2a40;border:1px solid #33496b;border-radius:999px;padding:3px 10px;font-size:13px}
-.cap{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:9px;line-height:1.15;padding:1px 2px;text-align:center;white-space:normal}
 .plan{margin:4px 0 0 22px;padding:0;list-style:none}
 .plan li{margin:2px 0}
 .phn{display:inline-block;min-width:74px;color:var(--gold);font:600 13px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase}
 @media(max-width:600px){.ph{min-width:44px;font-size:11px;padding:5px 2px}.phn{min-width:62px}}
-.zone.lands .card.tapped{transform:none;margin:0;filter:brightness(.5) saturate(.6)}
-.zone.lands .card.tapped .cap{background:#5a1d1d;filter:brightness(2)}
+.moment{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.writein .plan input{width:min(100%,420px);background:#0e1a2e;border:1px solid #33496b;border-radius:6px;color:var(--ink);padding:4px 8px;font:inherit;font-size:14px}
+.writein .plan li{display:flex;align-items:center;gap:6px;margin:4px 0}
+.options label.writein{flex-wrap:wrap}
+.writein .plan{flex-basis:100%;margin-left:30px}
+.writein .plan input{flex:1;min-width:0;font-size:16px}
+.zone.lands .card.tapped{transform:rotate(90deg);margin:0 12px}
