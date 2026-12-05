@@ -115,10 +115,11 @@ function resultsHtml(p, result) {
 export async function boot(doc, win, voteApi) {
   const index = (await getJson('puzzles/index.json')) || [];
   const wanted = (win.location.hash || '').slice(1);
-  const todayId = wanted && index.some(x => x.id === wanted) ? wanted : (index[0] && index[0].id);
+  const todayId = /^[\w-]{1,40}$/.test(wanted) ? wanted : (index[0] && index[0].id);   // #<id> opens any puzzle, e.g. #sample
   const main = doc.getElementById('puzzle');
-  if (!todayId) { main.innerHTML = '<p class="pending">The first puzzle is on its way.</p>'; return; }
+  if (!todayId) { main.innerHTML = '<p class="pending">The first puzzle is on its way.</p>'; doc.getElementById('title').textContent = 'Daily MTG Decision'; return; }
   const p = await getJson(`puzzles/${todayId}.json`);
+  if (!p) { main.innerHTML = '<p class="pending">That puzzle isn\'t up yet. Try again in a few minutes.</p>'; doc.getElementById('title').textContent = 'Daily MTG Decision'; return; }
   const yIdx = index.findIndex(x => x.id === todayId) + 1;
   const prevId = index[yIdx] && index[yIdx].id;
   doc.getElementById("title").textContent = `Turn ${p.turn}, your main phase: ${p.decks.us} vs ${p.decks.them}`;
